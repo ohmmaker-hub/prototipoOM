@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>OHM MAKER | Aula virtual de electrónica básica</title>
+<style>
+:root{--bg:#eef6f8;--card:#fff;--text:#0a2231;--muted:#40596a;--ac:#0a7c75;--on:#fff;--warm:#a8520a;--line:#b9d3da;--soft:#e1f0f2;--ok:#0b7a3b;--bad:#b3261e;font-size:100%;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#061522;--card:#0f2c3e;--text:#f4f8fb;--muted:#c5d6df;--ac:#55d9cc;--on:#04202a;--warm:#ffad5c;--line:#2a6877;--soft:#0b2638;--ok:#8be28b;--bad:#ff9a92}}
+:root[data-theme="dark"]{--bg:#061522;--card:#0f2c3e;--text:#f4f8fb;--muted:#c5d6df;--ac:#55d9cc;--on:#04202a;--warm:#ffad5c;--line:#2a6877;--soft:#0b2638;--ok:#8be28b;--bad:#ff9a92}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Segoe UI",system-ui,Arial,sans-serif;line-height:1.6}
+:focus-visible{outline:3px solid var(--warm);outline-offset:2px}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:var(--card);padding:8px;z-index:20}
+.top{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:10px;background:var(--card);border-bottom:1px solid var(--line);padding:8px 14px}
+.top b{letter-spacing:.1em;font-size:1.05rem}
+.pg{flex:1;height:10px;background:var(--soft);border-radius:9px;overflow:hidden;min-width:60px}
+#bar{height:100%;width:0;background:var(--ac);transition:width .4s}
+button,select,input,textarea{font:inherit;color:inherit}
+.tb{background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:6px 10px;cursor:pointer}
+.shell{display:grid;grid-template-columns:270px 1fr;max-width:1180px;margin:0 auto}
+nav{padding:18px 14px;border-right:1px solid var(--line);position:sticky;top:53px;align-self:start;height:calc(100vh - 53px);overflow:auto}
+nav button{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:none;border:1px solid transparent;border-radius:10px;padding:10px;margin-bottom:4px;cursor:pointer}
+nav button:hover{background:var(--soft)}
+nav button[aria-current="page"]{background:var(--soft);border-color:var(--ac);font-weight:700}
+nav i{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;border:2px solid var(--line);font-style:normal;font-size:.85rem}
+nav .d i{background:var(--ac);border-color:var(--ac);color:var(--on)}
+nav details{margin-top:14px;font-size:.9rem;color:var(--muted)}
+main{padding:26px clamp(16px,4vw,40px) 60px;min-width:0;outline:0}
+h1{font-size:clamp(1.8rem,4.5vw,2.6rem);line-height:1.1;margin:0 0 4px}
+h2{font-size:1.3rem;margin:34px 0 10px;color:var(--ac)}
+.meta{color:var(--warm);font-weight:700;margin:0 0 10px}
+p,li{max-width:70ch}
+.key{background:var(--soft);border-left:4px solid var(--warm);padding:10px 16px;border-radius:0 10px 10px 0;margin:12px 0;font-weight:600}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:10px 0}
+.row label{min-width:150px}
+select,input[type=number],textarea{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+input[type=number]{width:110px}
+input[type=range]{flex:1;min-width:140px;accent-color:var(--ac)}
+textarea{width:100%;min-height:90px}
+select.ok{border-color:var(--ok);border-width:2px}select.bad{border-color:var(--bad);border-width:2px}
+.btn{background:var(--ac);color:var(--on);border:0;border-radius:10px;padding:10px 18px;font-weight:700;cursor:pointer;margin-top:8px}
+.btn.alt{background:var(--soft);color:var(--text);border:1px solid var(--line)}
+.fb{font-weight:600;min-height:1.4em;margin:8px 0 0}
+.out{display:flex;gap:26px;flex-wrap:wrap;margin:10px 0;font-size:1.1rem}
+.out b{color:var(--ac)}
+.led{height:16px;background:var(--soft);border-radius:9px;overflow:hidden;margin:6px 0 10px}
+.led span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--warm),#ffd166)}
+fieldset{border:1px solid var(--line);border-radius:12px;margin:0 0 12px;padding:12px 16px}
+legend{font-weight:700;padding:0 6px}
+.opt{display:block;padding:5px 0;cursor:pointer}
+.nv{display:flex;justify-content:space-between;gap:10px;margin-top:36px}
+.steps li{margin:6px 0}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0}
+@media (max-width:820px){.shell{grid-template-columns:1fr}nav{display:none;position:static;height:auto;border:0;border-bottom:1px solid var(--line)}nav.open{display:block}.three{grid-template-columns:1fr}#menu{display:inline-block!important}}
+#menu{display:none}
+@media (prefers-reduced-motion:reduce){#bar{transition:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<header class="top">
+<button class="tb" id="menu" aria-expanded="false">Módulos</button>
+<b>OHM MAKER</b>
+<div class="pg" role="progressbar" aria-label="Progreso del curso" aria-valuemin="0" aria-valuemax="100"><div id="bar"></div></div>
+<span id="pct" aria-hidden="true"></span>
+<button class="tb" id="fm" aria-label="Aumentar tamaño del texto">A+</button>
+<button class="tb" id="fl" aria-label="Reducir tamaño del texto">A−</button>
+<button class="tb" id="th">Tema</button>
+</header>
+<div class="shell">
+<nav id="side" aria-label="Módulos del curso"></nav>
+<main id="main" tabindex="-1"></main>
+</div>
+<script>
+const $=s=>document.querySelector(s);
+let S={d:[0,0,0,0,0],v:0,n:'',z:100};
+try{Object.assign(S,JSON.parse(localStorage.getItem('ohmava')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('ohmava',JSON.stringify(S))}catch(e){}};
+const num=(id,l,v,st)=>'<div class="row"><label for="'+id+'">'+l+'</label><input type="number" id="'+id+'" value="'+v+'" min="0" step="'+(st||'any')+'"></div>';
+
+/* ---------- Prácticas interactivas ---------- */
+const parts=[["Fuente","Entrega la energía al circuito"],["Resistencia","Limita la corriente"],["LED","Emite luz cuando circula corriente"],["Interruptor","Abre o cierra el camino de la corriente"]];
+const ACT=[
+()=>({h:'<p>Relaciona cada componente con su función.</p>'+parts.map((p,i)=>'<div class="row"><label for="s'+i+'">'+p[0]+'</label><select id="s'+i+'"><option value="">Elige…</option>'+parts.map(x=>x[1]).reverse().map(o=>'<option>'+o+'</option>').join('')+'</select></div>').join('')+'<button class="btn" id="c1">Comprobar</button><p class="fb" id="f1" aria-live="polite"></p>',
+i(){$('#c1').onclick=()=>{let k=0;parts.forEach((p,i)=>{const s=$('#s'+i),g=s.value===p[1];s.className=g?'ok':'bad';k+=g});$('#f1').textContent=k==4?'¡Todo correcto!':k+' de 4 correctas. Revisa las que quedaron en rojo.'}}}),
+()=>({h:'<p>Mueve los controles y observa qué pasa con la corriente. <b>Reto:</b> con 5 V, ¿qué resistencia necesitas para que circulen 10 mA?</p><div class="row"><label for="v">Voltaje: <b id="vo"></b></label><input type="range" id="v" min="1" max="24" value="9"></div><div class="row"><label for="r">Resistencia: <b id="ro"></b></label><input type="range" id="r" min="10" max="2000" step="10" value="1000"></div><div class="out"><span>Corriente: <b id="i"></b></span><span>Potencia: <b id="p"></b></span></div><div class="led" aria-hidden="true"><span id="lb"></span></div><p class="fb" id="ex" aria-live="polite"></p>',
+i(){const u=()=>{const v=+$('#v').value,r=+$('#r').value,i=v/r*1000;$('#vo').textContent=v+' V';$('#ro').textContent=r+' Ω';$('#i').textContent=i.toFixed(2)+' mA';$('#p').textContent=(v*i).toFixed(1)+' mW';$('#lb').style.width=Math.min(100,i/30*100)+'%';$('#ex').textContent='Con '+v+' V y '+r+' Ω circulan '+i.toFixed(2)+' mA. Si subes la resistencia, la corriente baja.'};$('#v').oninput=$('#r').oninput=u;u()}}),
+()=>({h:'<p>Escribe dos resistencias y compara las conexiones.</p>'+num('r1','R1 (Ω)',100)+num('r2','R2 (Ω)',200)+'<div class="out"><span>En serie: <b id="rs"></b></span><span>En paralelo: <b id="rp"></b></span></div><p class="fb" id="e3" aria-live="polite"></p>',
+i(){const u=()=>{const a=+$('#r1').value,b=+$('#r2').value;$('#rs').textContent=(a+b).toFixed(1)+' Ω';$('#rp').textContent=(a+b>0?a*b/(a+b):0).toFixed(1)+' Ω';$('#e3').textContent='Observa: en paralelo el total siempre es menor que la resistencia más pequeña.'};$('#r1').oninput=$('#r2').oninput=u;u()}}),
+()=>({h:'<p>Practica en Tinkercad y compara lo medido con lo calculado.</p><ol class="steps"><li>Abre <a href="https://www.tinkercad.com/circuits" target="_blank" rel="noopener">Tinkercad Circuits</a> y crea un circuito nuevo.</li><li>Coloca una batería de 9 V y una resistencia de 1 kΩ.</li><li>Conecta un multímetro en serie y mide la corriente (en mA).</li><li>Cambia la resistencia y vuelve a medir. Anota cada pareja de valores aquí abajo.</li></ol><p>Si no puedes usar Tinkercad, usa valores del simulador del módulo 2 para completar esta comparación.</p>'+num('mr','Resistencia usada (Ω)',1000)+num('mi','Corriente medida (mA)',9,'0.01')+'<button class="btn" id="c4">Comparar con el cálculo</button><p class="fb" id="f4" aria-live="polite"></p>',
+i(){$('#c4').onclick=()=>{const r=+$('#mr').value,m=+$('#mi').value;if(!r||!m){$('#f4').textContent='Escribe la resistencia y la corriente medida.';return}const t=9/r*1000,e=Math.abs(m-t)/t*100;$('#f4').textContent='Calculada: '+t.toFixed(2)+' mA. Error: '+e.toFixed(1)+'%. '+(e<5?'Muy buen resultado.':'Revisa las conexiones, la unidad (mA) o el valor de la resistencia.')}}}),
+()=>({h:'<p><b>Reto: alarma LED para la casa inteligente.</b> Calcula la resistencia que protege el LED: <b>R = (V fuente − V LED) ÷ I</b>.</p>'+num('vs','Fuente (V)',9)+num('vl','Caída del LED (V)',2)+num('il','Corriente deseada (mA)',20)+'<div class="out"><span>R calculada: <b id="rc"></b></span><span>Valor comercial: <b id="rk"></b></span></div><p class="fb" id="e5" aria-live="polite"></p><h3>Antes de entregar</h3><label class="opt"><input type="checkbox"> Mi circuito funciona en el simulador</label><label class="opt"><input type="checkbox"> Expliqué por qué elegí esa resistencia</label><label class="opt"><input type="checkbox"> Mi equipo revisó mi propuesta</label><div class="row"><label for="nt">Explica tu solución con tus palabras:</label></div><textarea id="nt"></textarea>',
+i(){const E=[100,120,150,180,220,270,330,390,470,560,680,820,1000,1200,1500,2200,3300,4700,10000],u=()=>{const s=+$('#vs').value,l=+$('#vl').value,i=+$('#il').value/1000;if(!(i>0)||s<=l){$('#rc').textContent='—';$('#rk').textContent='—';$('#e5').textContent='La fuente debe ser mayor que la caída del LED y la corriente mayor que cero.';return}const r=(s-l)/i,k=E.find(x=>x>=r)||'mayor a 10 kΩ';$('#rc').textContent=r.toFixed(0)+' Ω';$('#rk').textContent=k+' Ω';$('#e5').textContent='Se usa el valor comercial igual o mayor para no pasar la corriente deseada.'};['#vs','#vl','#il'].forEach(x=>$(x).oninput=u);u();$('#nt').value=S.n;$('#nt').oninput=()=>{S.n=$('#nt').value;save()}}})
+];
+
+/* ---------- Módulos ---------- */
+const M=[
+{t:'Descubre la electrónica',w:'Semana 1 · 20 min',l:'<p>La electrónica estudia circuitos que controlan la corriente para procesar energía o información. Está en tu celular, en un semáforo o en un sensor de movimiento.</p><p>Todo circuito básico necesita cuatro cosas:</p><ul><li><b>Fuente:</b> una batería o pila que da la energía.</li><li><b>Resistencia:</b> limita cuánta corriente pasa.</li><li><b>LED:</b> se enciende al pasar corriente y tiene polaridad.</li><li><b>Interruptor:</b> abre o cierra el camino.</li></ul><div class="key">Un circuito funciona solo si el camino está cerrado.</div>',
+q:[{p:'¿Qué componente limita la corriente?',o:['LED','Resistencia','Fuente'],c:1},{p:'Con el interruptor abierto, ¿qué pasa con la corriente?',o:['No circula','Aumenta','Se duplica'],c:0}]},
+{t:'Comprende las magnitudes eléctricas',w:'Semana 2 · 30 min',l:'<p><b>Voltaje (V)</b> empuja las cargas, en voltios. <b>Corriente (I)</b> es el flujo de cargas, en amperios. <b>Resistencia (R)</b> dificulta ese flujo, en ohmios. <b>Potencia (P)</b> es la energía por segundo, en vatios.</p><div class="key">Ley de Ohm: V = I × R, de donde I = V ÷ R y R = V ÷ I. Potencia: P = V × I.</div><p>Ojo con los prefijos: 1 mA = 0,001 A y 1 kΩ = 1000 Ω.</p><p><b>Ejemplo:</b> 9 V sobre 1000 Ω dan I = 9 ÷ 1000 = 0,009 A, es decir, 9 mA.</p>',
+q:[{p:'Con 9 V y 1000 Ω, ¿qué corriente circula?',o:['0,9 A','9 mA','9 A'],c:1},{p:'Si la resistencia aumenta y el voltaje no cambia, la corriente…',o:['Disminuye','Aumenta','Queda igual'],c:0}]},
+{t:'Explora los circuitos',w:'Semana 3 · 30 min',l:'<p><b>En serie:</b> los componentes comparten un solo camino. La corriente es la misma en todos y las resistencias se suman: Rt = R1 + R2.</p><p><b>En paralelo:</b> hay varias ramas. El voltaje es el mismo en cada rama y la resistencia total baja: 1/Rt = 1/R1 + 1/R2, o Rt = (R1 × R2) ÷ (R1 + R2).</p><div class="key">Antes de simular, predice el resultado. Luego compara.</div>',
+q:[{p:'Dos resistencias de 100 Ω y 200 Ω en serie dan…',o:['300 Ω','67 Ω','100 Ω'],c:0},{p:'En paralelo, la resistencia total es…',o:['Mayor que la mayor','Menor que la menor','Igual a la suma'],c:1}]},
+{t:'Construye y experimenta',w:'Semana 4 · 40 min',l:'<p>Ahora pasas de la fórmula a la práctica. Vas a armar un circuito virtual, medir la corriente y comprobar si coincide con tu cálculo.</p><p>El multímetro mide corriente conectándose <b>en serie</b>, es decir, dentro del camino de la corriente.</p><div class="key">Pequeñas diferencias entre lo medido y lo calculado son normales: hay tolerancia en las resistencias y redondeo.</div>',
+q:[{p:'Para medir corriente, el multímetro se conecta…',o:['En paralelo','En serie','Sin conectar'],c:1},{p:'Medida 8,9 mA y cálculo 9 mA. ¿Qué concluyes?',o:['El circuito está mal','Es una diferencia pequeña y esperable','Hay que cambiar la fuente'],c:1}]},
+{t:'Resuelve el reto maker',w:'Semana 5 · 45 min',l:'<p>Un LED no soporta cualquier corriente. Sin resistencia, circula demasiada y se daña. Por eso se coloca una resistencia en serie.</p><div class="key">R = (V fuente − V LED) ÷ I</div><p><b>Ejemplo:</b> fuente de 9 V, LED de 2 V y 20 mA. R = (9 − 2) ÷ 0,02 = 350 Ω. Como 350 Ω no es comercial, se usa 390 Ω.</p><p>Trabaja con tu equipo: diseñen, simulen, revisen entre pares y presenten en el formato que prefieran: video, informe o maqueta.</p>',
+q:[{p:'Fuente de 9 V, LED de 2 V y 20 mA. ¿Qué resistencia calculas?',o:['350 Ω','450 Ω','7 Ω'],c:0},{p:'¿Por qué el LED lleva resistencia?',o:['Para que brille de colores','Para limitar la corriente y no dañarlo','Para aumentar el voltaje'],c:1}]}
+];
+
+/* ---------- Interfaz ---------- */
+function stat(){const n=S.d.filter(Boolean).length,p=n*20;$('#bar').style.width=p+'%';$('#pct').textContent=p+'%';document.querySelector('.pg').setAttribute('aria-valuenow',p)}
+function nav(){$('#side').innerHTML='<button data-k="0" '+(S.v==0?'aria-current="page"':'')+'><i>⌂</i>Inicio</button>'+M.map((m,i)=>'<button data-k="'+(i+1)+'" class="'+(S.d[i]?'d':'')+'" '+(S.v==i+1?'aria-current="page"':'')+'><i>'+(S.d[i]?'✓':i+1)+'</i><span>'+m.t+'</span></button>').join('')+'<details><summary>Glosario</summary><p>V: voltaje (voltio)<br>I: corriente (amperio)<br>R: resistencia (ohmio)<br>P: potencia (vatio)<br>mA: miliamperio, 0,001 A<br>kΩ: kiloohmio, 1000 Ω</p></details>';
+ $('#side').querySelectorAll('button').forEach(b=>b.onclick=()=>go(+b.dataset.k));stat()}
+function quiz(m){return m.q.map((q,i)=>'<fieldset><legend>'+q.p+'</legend>'+q.o.map((o,j)=>'<label class="opt"><input type="radio" name="q'+i+'" value="'+j+'"> '+o+'</label>').join('')+'<p class="fb" id="qf'+i+'" aria-live="polite"></p></fieldset>').join('')+'<button class="btn" id="qc">Comprobar respuestas</button><p class="fb" id="qr" aria-live="polite"></p>'}
+function home(){const n=S.d.filter(Boolean).length;return '<h1>Bienvenido a OHM MAKER</h1><p class="meta">Aprende. Experimenta. Crea.</p><p>Un aula virtual para aprender electrónica básica haciendo: entiendes la idea, la pruebas en una práctica y compruebas lo aprendido.</p><div class="three"><div class="card"><b>1. Aprende</b><p>Lee la explicación corta del módulo.</p></div><div class="card"><b>2. Practica</b><p>Manipula simuladores y calculadoras.</p></div><div class="card"><b>3. Comprueba</b><p>Responde y recibe retroalimentación.</p></div></div><h2>Al terminar podrás</h2><ul><li>Reconocer componentes y magnitudes eléctricas.</li><li>Resolver ejercicios con la Ley de Ohm.</li><li>Calcular circuitos en serie y en paralelo.</li><li>Diseñar y justificar un circuito sencillo.</li></ul><p>Avanzas a tu ritmo. Tu progreso se guarda en este navegador. Puedes cambiar el tamaño del texto y el tema arriba.</p>'+(n==5?'<div class="key">¡Completaste los cinco módulos! Ya eres un Maker de la Ley de Ohm.</div>':'')+'<button class="btn" id="go">'+(n?'Continuar el curso':'Empezar el módulo 1')+'</button>'}
+function go(k){S.v=k;save();const el=$('#main');
+ if(!k){el.innerHTML=home();$('#go').onclick=()=>go(Math.max(1,S.d.indexOf(0)+1||5))}
+ else{const m=M[k-1],a=ACT[k-1]();el.innerHTML='<h1>'+k+'. '+m.t+'</h1><p class="meta">'+m.w+'</p><h2>Aprende</h2>'+m.l+'<h2>Practica</h2><div class="card">'+a.h+'</div><h2>Comprueba</h2><div class="card">'+quiz(m)+'</div><div class="nv"><button class="btn alt" id="pv">← '+(k>1?'Anterior':'Inicio')+'</button>'+(k<5?'<button class="btn alt" id="nx">Siguiente →</button>':'<span></span>')+'</div>';
+  a.i();$('#pv').onclick=()=>go(k-1);if($('#nx'))$('#nx').onclick=()=>go(k+1);
+  $('#qc').onclick=()=>{let ok=0;m.q.forEach((q,i)=>{const s=document.querySelector('input[name=q'+i+']:checked'),f=$('#qf'+i);if(!s){f.textContent='Elige una opción.';f.style.color='var(--warm)'}else if(+s.value===q.c){ok++;f.textContent='Correcto.';f.style.color='var(--ok)'}else{f.textContent='Aún no. Revisa la sección Aprende e inténtalo de nuevo.';f.style.color='var(--bad)'}});
+   const r=$('#qr');if(ok==m.q.length){S.d[k-1]=1;save();nav();r.textContent='¡Módulo completado!'+(k<5?' Pasa al siguiente.':' Terminaste el curso.');r.style.color='var(--ok)'}else{r.textContent='';}}}
+ nav();$('#side').classList.remove('open');$('#menu').setAttribute('aria-expanded','false');window.scrollTo(0,0);el.focus({preventScroll:true})}
+const zoom=d=>{S.z=Math.min(150,Math.max(85,S.z+d));document.documentElement.style.fontSize=S.z+'%';save()};
+$('#fm').onclick=()=>zoom(10);$('#fl').onclick=()=>zoom(-10);
+$('#th').onclick=()=>{const d=document.documentElement,c=d.dataset.theme||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');d.dataset.theme=c=='dark'?'light':'dark'};
+
+$('#menu').onclick=()=>{const o=$('#side').classList.toggle('open');$('#menu').setAttribute('aria-expanded',o)};
+document.documentElement.style.fontSize=S.z+'%';
+go(S.v||0);
+</script>
+</body>
+</html>
